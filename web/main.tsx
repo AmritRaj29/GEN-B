@@ -47,7 +47,7 @@ function Planner(){
           </div>}
         </article>
       </div>
-      <footer className="flex justify-between mt-7 text-sm"><p>GEN B · v0.1.0</p><p>{online}</p></footer>
+      <footer className="flex justify-between mt-7 text-sm"><p>GEN B · v0.1.1</p><p>{online}</p></footer>
     </div>
   </main>
 }

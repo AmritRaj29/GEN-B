@@ -1,18 +1,32 @@
 @echo off
-cd /d "%~dp0"
+setlocal DisableDelayedExpansion
+pushd "%~dp0" || exit /b 1
 node -e "process.exit(parseInt(process.versions.node) >= 24 ? 0 : 1)"
 if errorlevel 1 (
  echo Install Node.js 24 or newer and reopen this file.
- pause
- exit /b 1
+ goto fail
 )
-if not exist node_modules (
- call npm ci
- if errorlevel 1 goto fail
-)
+if exist "portable.cjs" if exist "dist\index.html" goto portable
+if not exist "node_modules\typescript\bin\tsc" goto install
+if not exist "node_modules\vite\bin\vite.js" goto install
+if exist "node_modules\express\package.json" goto build
+:install
+call npm ci --include=dev
+if errorlevel 1 goto fail
+:build
 call npm run build
 if errorlevel 1 goto fail
-start "" /b powershell -NoProfile -Command "Start-Sleep 2; Start-Process http://127.0.0.1:4173"
-call npm start
+node api/start.ts --open
+if errorlevel 1 goto fail
+goto end
+:portable
+node portable.cjs --open
+if errorlevel 1 goto fail
+goto end
 :fail
+echo GEN B could not start. Check the message above.
 pause
+popd
+exit /b 1
+:end
+popd

@@ -5,3 +5,4 @@ dist/
 *.dump
 *.zip
 *.bundle
+portable.cjs

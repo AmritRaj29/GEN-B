@@ -17,7 +17,7 @@ A bank balance can include money already set aside for rent, utilities or a savi
 
 Change any amount to see the result immediately. If the balance drops to ₹12,000 in this example, GEN B shows a **₹2,500 shortfall**. Include only unpaid bills and reserves still held in the balance.
 
-## What works in v0.1.0
+## What works in v0.1.1
 
 - **Live calculations** use integer paise to preserve precision and validate inputs before subtraction.
 - **Responsive layouts** support desktop and mobile screens with light and dark themes.
@@ -37,7 +37,7 @@ The current release is a local planner. Persistent accounts, expense history, re
 
 ## Run locally
 
-Install Node.js 24 and extract the entire ZIP. On Windows, double-click **START-GEN-B.cmd**. The first run needs internet for npm packages. Close the server with Ctrl+C. On any platform, run these commands from the folder containing package.json.
+Install Node.js 24 and extract the entire ZIP. On Windows, double-click **START-GEN-B.cmd**. The source ZIP needs internet on first run. The prebuilt Windows ZIP includes portable.cjs and dist and skips npm entirely. Extract it into a fresh folder. For source edits use the commands below. Close the server with Ctrl+C. On any platform, run these commands from the folder containing package.json.
 
 ```sh
 npm ci

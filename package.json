@@ -1,9 +1,9 @@
 {
   "name": "gen-b",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "GEN B bills and spending planner",
   "scripts": {
-    "build": "tsc && vite build",
+    "build": "node ./node_modules/typescript/bin/tsc && node ./node_modules/vite/bin/vite.js build",
     "start": "node api/start.ts",
     "test": "node --test test/*.test.mjs",
     "check": "npm run build && npm test"
