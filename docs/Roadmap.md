@@ -6,7 +6,7 @@
 | 0.2 | Delivered Home, Planner and Saved plans with responsive navigation and reduced motion |
 | 0.3 | Delivered dashboard, navigation, interactive demo activity and empty states |
 | 0.3.5 | Delivered public pages, guided planning, FAQs and the dashboard demo link |
-| 0.4 | Recreate PostgreSQL using migrations and verify backup restore |
+| 0.4 | Delivered plan persistence, migrations and tested JSON recovery |
 | 0.5 | Sign up, log in, revoke sessions and reject cross-user reads |
 | 0.6 | Persist income and expenses and reconcile balances after edits |
 | 0.7 | Pay a recurring bill once even after retries |

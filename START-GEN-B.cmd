@@ -6,8 +6,9 @@ if errorlevel 1 (
  echo Install Node.js 24 or newer and reopen this file.
  goto fail
 )
-if exist "portable.cjs" if exist "dist\index.html" goto portable
+if exist "portable.cjs" if exist "node_modules\.prisma\client\query_compiler_bg.wasm" if exist "dist\index.html" goto portable
 if not exist "node_modules\typescript\bin\tsc" goto install
+if not exist "node_modules\prisma\build\index.js" goto install
 if not exist "node_modules\vite\bin\vite.js" goto install
 if exist "node_modules\express\package.json" goto build
 :install

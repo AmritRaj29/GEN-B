@@ -1,9 +1,20 @@
 # GEN B database model
 
-Each child row references one parent per solid relationship unless marked optional. Amounts use INR paise. See [SQL](../db/001.sql) for composite keys and constraints.
+Each child row references one parent per solid relationship unless marked optional. Amounts use INR paise. See [baseline](../db/001.sql) and [plan migration](../db/002.sql) for composite keys and constraints.
 
 ```mermaid
 erDiagram
+  spending_plans {
+    uuid id PK
+    uuid user_id FK
+    varchar name
+    bigint balance
+    bigint bills
+    bigint reserve
+    integer revision
+    timestamptz created_at
+  }
+  users ||--o{ spending_plans : "user_id"
   users {
     uuid id PK
     text email

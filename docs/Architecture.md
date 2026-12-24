@@ -2,7 +2,7 @@
 
 ## Current implementation
 
-The React entry point in web/main.tsx owns the three inputs and theme. web/money.ts parses INR strings to integer paise before subtraction. Vite bundles the UI with Tailwind into dist. api/start.ts binds Express to loopback. api/app.ts serves dist and GET /api/health. Saved scenarios use browser localStorage on explicit save. No financial values cross the HTTP boundary.
+The React entry point in web/main.tsx owns the three inputs and theme. web/money.ts parses INR strings to integer paise before subtraction. Vite bundles the UI with Tailwind into dist. api/start.ts binds Express to loopback. api/app.ts serves dist and GET /api/health. Explicit saves send plan names and amounts to the local API. Prisma uses disk-backed PGlite or an optional PostgreSQL server. See [database operations](Database.md).
 
 ## Planned service boundaries
 
@@ -28,7 +28,7 @@ Use one application with independent modules initially. Add background processin
 - Transactions have positive amounts and an income or expense direction. Compute balances from opening paise and signed entries. Return large integer amounts as decimal strings over JSON.
 - Posting a bill must create one expense and one linked payment atomically. Deduplicate retries with a request key before enabling writes. Derive outstanding amounts from payments. Never subtract a paid bill twice.
 - Use India local dates for due dates and UTC instants for reminders. Check split totals in one transaction and allocate leftover paise deterministically.
-- For a disposable empty PostgreSQL database run `psql -v ON_ERROR_STOP=1 -d genb_dev -f db/001.sql` once. Baseline the schema in Prisma in v0.4. Back up before later migrations and test restore on a separate instance.
+- The server owns SQL migrations. Back up before upgrades and test recovery on a separate instance.
 - Before public release verify authentication, session revocation, access controls, recovery, monitoring and load targets. Capacity remains unmeasured.
 
 ## Dashboard and navigation

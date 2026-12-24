@@ -28,23 +28,23 @@ const info:Record<string,string[][]>={
  About:[
  ['The everyday question','Can I afford a night out if rent is due on Friday? GEN B helps students, roommates and households answer that question before they spend.'],
  ['One calculation','Start with the money available today. Deduct unpaid bills and the savings you want to protect. If those commitments exceed your balance, you’ll see the shortfall.'],
- ['What comes next','Today you can save plans in your browser and try a demo ledger. Permanent transaction history, accounts and recurring reminders are planned.']
+ ['What comes next','Today you can save plans in a local database and try a demo ledger. Permanent transaction history, accounts and recurring reminders are planned.']
  ],
  Privacy:[
- ['Amounts and saved plans','The planner calculates amounts in this browser. Choosing Save plan stores its name and amounts in local storage for this site. Anyone using the same browser profile may see them.'],
- ['Removing data','Delete individual plans from Saved plans, or clear this site’s browser storage to remove them all. Refreshing clears unsaved changes and resets demo entries.'],
- ['Connections','The app loads assets and checks server availability on the local server. It does not send your plan amounts to the API. GitHub links open a separate website. Issues posted there are public.']
+ ['Amounts and saved plans','The planner calculates amounts in this browser. Save plan sends its name and amounts to the local API. The default database is shared by browsers on this computer while the server runs. There is no login yet.'],
+ ['Removing data','Delete individual plans from Saved plans. Browser imports leave the original copy in browser storage. Keep downloaded backups private. Refreshing clears unsaved changes and resets demo entries.'],
+ ['Connections','The app loads assets and checks server availability on the local server. By default the server stores plans locally. A configured external PostgreSQL server receives saved plans instead. GitHub links open a separate website. Issues posted there are public.']
  ],
  Terms:[
  ['Personal planning','The figures depend on what you enter. Check the amounts against your own records before making decisions. GEN B does not move money or pay bills.'],
  ['Demo limits','Quick add, charts, bills and budget activity use temporary data. Some modules are previews. This release has no account sync or cloud backups.'],
- ['Keeping records','Keep your own copy of important records. Clearing browser data can remove saved plans. Use the Contact page to report unexpected behaviour without sharing financial details.']
+ ['Keeping records','Keep your own copy of important records. Export a JSON backup before changing computers. Use the Contact page to report unexpected behaviour without sharing financial details.']
  ]
 }
 const faq=[
  ['Do I need to sign up?','No. Open the dashboard or start a spending plan directly.'],
  ['What should I enter for bills?','Include unpaid bills you intend to cover from this balance. Leave out money already deducted from the account.'],
- ['Why did my demo transaction disappear?','Quick add is a sandbox. Refreshing restores the original examples. Save a named plan in Planner to keep its three amounts on this browser.'],
+ ['Why did my demo transaction disappear?','Quick add is a sandbox. Refreshing restores the original examples. Save a named plan in Planner to keep its three amounts in the database.'],
  ['Can GEN B make payments?','No. The app does not connect to a bank, transfer funds or pay bills.']
 ]
 function FAQ(){
@@ -111,6 +111,6 @@ export function Website({page,light,toggle,art,apply,online,children}:Props){
  <a href={page==='How it works'?'#features':'#how-it-works'} className="edit">{page==='How it works'?'Explore features':'Try the walkthrough'} <ChevronRight/></a><a className="edit" href="#dashboard">Explore dashboard <ArrowRight/></a></div>}
  </>}
  <footer><div className="footLinks">{[...publicPages,'Planner','Saved plans'].map(n=><a key={n} href={slug(n)}>{n}</a>)}</div>
- <div className="row"><span><ShieldCheck/>Plans stay on this device</span><span>{online==='API online'&&<Check/>}{online} · v0.3.5</span></div></footer>
+ <div className="row"><span><ShieldCheck/>Single-user workspace</span><span>{online==='API online'&&<Check/>}{online} · v0.4.0</span></div></footer>
  </div></div>
 }

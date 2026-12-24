@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 · 24 December 2026
+
+- Added Prisma, disk-backed PostgreSQL via PGlite, optional PostgreSQL server support and ordered migrations.
+- Added plan CRUD, stale edit checks, browser import, private JSON export and non-overwriting restore.
+- Added restart, validation and restore tests. Transactions, bills and charts remain a temporary demo.
+
 ## 0.3.5 · 24 December 2026
 
 - Added the public site, product tour, interactive demo chart and FAQs.

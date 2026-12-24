@@ -17,7 +17,10 @@ A bank balance can include money already set aside for rent, utilities or a savi
 
 Change any amount to see the result immediately. If the balance drops to ₹12,000 in this example, GEN B shows a **₹2,500 shortfall**. Include only unpaid bills and reserves still held in the balance.
 
-## What works in v0.3.5
+## What works in v0.4.0
+
+- **Database** saves spending plans across restarts via Prisma and embedded PostgreSQL. [Import, backup and recovery](docs/Database.md) covers the optional external PostgreSQL connection.
+- **Single-user release** shares one local workspace. Authentication and persistent transaction history are planned.
  
 - **Public site** includes Features, How it works, About, Contact, Privacy and Terms. The walkthrough uses a separate draft until you choose Use in planner.
 - **Support** links to public GitHub Issues. Do not post private financial information.
@@ -28,7 +31,7 @@ Change any amount to see the result immediately. If the balance drops to ₹12,0
 
 - **Live calculations** use integer paise to preserve precision and validate inputs before subtraction.
 - **Responsive layouts** support desktop and mobile screens with light and dark themes.
-- **Saved plans** let you save named scenarios, reopen them or delete them in the same browser.
+- **Saved plans** support creation, updates, copies, deletion and JSON restore.
 - **Development checks** cover calculation boundaries, API health and PostgreSQL constraints.
 
 ## Technology and scope
@@ -37,7 +40,7 @@ Change any amount to see the result immediately. If the balance drops to ₹12,0
 | --- | --- |
 | Interface | React, TypeScript, Tailwind CSS and Vite |
 | Server | Node.js and Express serving the web app and `GET /api/health` |
-| Data model | 18-table PostgreSQL schema tested in memory with PGlite |
+| Data model | 19 application tables, Prisma and disk-backed PGlite |
 | Verification | Node.js test runner and TypeScript build checks |
 
 The current release is a local planner. Persistent accounts, expense history, recurring bills and reminders are planned. The API health indicator checks server availability only.
@@ -52,6 +55,6 @@ npm run check
 npm start
 ```
 
-Visit http://127.0.0.1:4173. Edit the three amounts without commas. Reset example restores the sample. Unsaved edits reset on refresh. Saved amounts stay in local storage until deleted or site data is cleared. The API online indicator checks only the server. No sign-in, bank connection or permanent ledger is active.
+Visit http://127.0.0.1:4173. Edit the three amounts without commas. Reset example restores the sample. Unsaved edits reset on refresh. Use Saved plans to import older browser data and download private backups. The API online indicator checks only the server. No sign-in, bank connection or permanent ledger is active.
 
-Run npm run build after source changes. npm test starts a temporary Express listener and an in-memory PostgreSQL engine. The test database is discarded. No external database credentials are needed.
+Run npm run build after source changes. npm test starts a temporary Express listener and temporary PostgreSQL engines in memory and on disk. The test database is discarded. No external database credentials are needed.

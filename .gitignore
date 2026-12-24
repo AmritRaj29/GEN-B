@@ -6,3 +6,8 @@ dist/
 *.zip
 *.bundle
 portable.cjs
+*.sqlite
+*.db
+*.backup
+GEN-B-plans-*.json
+.pgdata/

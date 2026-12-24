@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client-js"
+  engineType = "client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url = env("GENB_DATABASE_URL")
+}
+
+// Only the models used by the v0.4 API. SQL migrations own the full schema.
+model SpendingPlan {
+  id String @id @db.Uuid
+  owner String @map("user_id") @db.Uuid
+  name String @db.VarChar(48)
+  balance BigInt
+  bills BigInt
+  reserve BigInt
+  revision Int @default(1)
+  created DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  @@index([owner, created(sort: Desc)], map: "plan_history")
+  @@map("spending_plans")
+}

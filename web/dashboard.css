@@ -134,3 +134,7 @@ nav{gap:0;justify-content:space-between;font-size:12px}
 .workspace:not(.compact) .metrics{grid-template-columns:1fr}
 .workspace:not(.compact) .dashGrid{grid-template-columns:1fr}
 }
+.backups{margin:20px 0}
+.backups .actions{flex-wrap:wrap;margin-top:16px}
+.backups h2{margin-bottom:8px}
+.backups+ [role=status]{color:var(--ink)}
