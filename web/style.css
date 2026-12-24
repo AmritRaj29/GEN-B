@@ -1,0 +1,17 @@
+@import "tailwindcss";
+main{--bg:#091218;--panel:#121f29;--ink:#f3faf8;--muted:#a4b6c4;--accent:#57e8b6;--line:#ffffff20;min-height:100vh;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif}
+.light{--bg:#f2f7f8;--panel:white;--ink:#102735;--muted:#465e69;--accent:#00755c;--line:#12263924}
+b{background:#57e8b6;color:#102735;padding:5px 11px;border-radius:12px;margin-right:6px}
+button,article,span{border:1px solid var(--line)}
+button{border-radius:32px;padding:8px 16px;font-size:14px;cursor:pointer}
+button:hover,span:focus-within{border-color:var(--accent)}
+article{background:var(--panel);border-radius:24px;padding:clamp(18px,4vw,34px);min-width:0}
+.summary{background:linear-gradient(145deg,#27dfaf1f,transparent),var(--panel)}
+small{color:var(--accent);letter-spacing:.14em;font-weight:700;font-size:12px}
+p,label,span{color:var(--muted)}
+span{background:var(--bg)}
+input{color:var(--ink);outline:none;min-width:0}
+h2{font-size:clamp(28px,5vw,54px);overflow-wrap:anywhere}
+i{background:#7399ff}
+i:nth-child(2),.row:nth-child(3) i{background:#bc9bff}
+i:nth-child(3),.row:nth-child(4) i{background:#43cfa6}

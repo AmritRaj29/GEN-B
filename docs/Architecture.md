@@ -1,0 +1,32 @@
+# Architecture
+
+## Current implementation
+
+The React entry point in web/main.tsx owns the three inputs and theme. web/money.ts parses INR strings to integer paise before subtraction. Vite bundles the UI with Tailwind into dist. api/start.ts binds Express to loopback. api/app.ts serves dist and GET /api/health. No financial values cross the HTTP boundary.
+
+## Planned service boundaries
+
+```mermaid
+flowchart TD
+  UI[Responsive web client] --> API[Express API]
+  API --> Auth[Session and ownership checks]
+  Auth --> Ledger[Accounts and transactions]
+  Auth --> Bills[Recurring bills and payments]
+  Auth --> Groups[Shared expenses]
+  Ledger --> DB[(PostgreSQL via Prisma)]
+  Bills --> DB
+  Groups --> DB
+  DB --> Worker[Reminder worker]
+  Worker --> Queue[Redis queue]
+  Queue --> Push[Notification delivery]
+```
+
+Use one application with independent modules initially. Add background processing when recurring reminders ship. Keep user identity server-side. Scope every read and write to the authenticated owner or verified group membership. Composite keys in db/001.sql prevent mismatched account references. Authorization and read isolation still require API tests before real users.
+
+## Data contracts
+
+- Transactions have positive amounts and an income or expense direction. Compute balances from opening paise and signed entries. Return large integer amounts as decimal strings over JSON.
+- Posting a bill must create one expense and one linked payment atomically. Deduplicate retries with a request key before enabling writes. Derive outstanding amounts from payments. Never subtract a paid bill twice.
+- Use India local dates for due dates and UTC instants for reminders. Check split totals in one transaction and allocate leftover paise deterministically.
+- For a disposable empty PostgreSQL database run `psql -v ON_ERROR_STOP=1 -d genb_dev -f db/001.sql` once. Baseline the schema in Prisma in v0.4. Back up before later migrations and test restore on a separate instance.
+- Before public release verify authentication, session revocation, access controls, recovery, monitoring and load targets. Capacity remains unmeasured.
