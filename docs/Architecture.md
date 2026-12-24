@@ -38,3 +38,7 @@ Hash routes keep local links reloadable on the Express static server. Home opens
 The 7-day chart shows seven local calendar days including today. The 30-day chart groups the same rolling window into six five-day buckets. Pending bills never enter cash flow. Category limits and expense distribution use 30 days. Dashboard masking is a display control. Opening the planner reveals editable values.
 
 Use Ctrl+K to search pages, or More on mobile. Planned features display a preview label. Unknown routes provide a link back to the dashboard.
+
+## Public website
+
+The public header links Home, Features, How it works, About, Contact and Dashboard. The footer also provides Privacy, Terms, Planner and Saved plans. Public URLs use hash navigation, including #how-it-works and #demo. The tour calculates values locally with the same integer-paise helper as the planner and explicitly transfers a draft on the final step. The landing chart always uses the original sample data. Contact links to GitHub Issues and never submits a message automatically.

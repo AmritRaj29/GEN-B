@@ -1,18 +1,18 @@
 import React,{useEffect,useState} from 'react'
 import {createRoot} from 'react-dom/client'
-import {ArrowUpRight,ArrowRight,Bookmark,Wallet,ReceiptText,Landmark,RotateCcw,Sun,Moon,Trash2,Plus,ShieldCheck,ChartPie,Check,ChevronRight} from 'lucide-react'
+import {ArrowUpRight,ArrowRight,Bookmark,Wallet,ReceiptText,Landmark,RotateCcw,Trash2,Plus,ChartPie,ChevronRight} from 'lucide-react'
 import {calculate,rupees} from './money.ts'
 import '@fontsource-variable/manrope'
-import {Workspace,resolve as route} from './dashboard.tsx'
+import {Workspace,resolve,slug} from './dashboard.tsx'
 import './style.css'
 import './dashboard.css'
+import {Website,publicPages} from './public.tsx'
 import {examples} from './activity.ts'
 
 const example=['25000','9500','5000']
 const labels=['Available balance','Upcoming bills','Savings reserve']
 const icons=[Wallet,ReceiptText,Landmark]
-const routes=['Home','Dashboard','Planner','Saved plans']
-const path=(name:string)=>'#'+name.toLowerCase().replace(' ','-')
+const route=()=>publicPages.find(n=>slug(n)===location.hash)??(location.hash==='#demo'?'Dashboard':resolve())
 type Plan={id:string,name:string,values:string[]}
 const storageKey='genb.plans.v1'
 function readPlans():Plan[]{
@@ -42,7 +42,7 @@ function App(){
     fetch('/api/health').then(r=>r.json()).then(r=>setOnline(r.status==='ok'?'API online':'API offline')).catch(()=>setOnline('API offline'))
     return ()=>window.removeEventListener('hashchange',change)
   },[])
-  const home=page==='Home', planner=page==='Planner'
+  const home=publicPages.includes(page), planner=page==='Planner'
   const result=calculate(values),free=result?.remaining??0
   const amount=result?rupees(Math.abs(free)):'—'
   const total=result?Math.max(result.balance,result.bills+result.reserve,1):1
@@ -57,13 +57,8 @@ function App(){
     }
   }
   return <main className={light?'light':''}>
-    {home&&<><header><div className="wrap top">
-      <a href="#home" aria-label="GEN B home" className="brand"><img src="/gen-b.webp" alt="GEN B"/></a>
-      <nav>{routes.map(n=><a key={n} aria-current={page===n?'page':undefined} href={path(n)}>{n}</a>)}</nav>
-      <div className="actions"><button className="icon" aria-label={light?'Dark mode':'Light mode'} title={light?'Dark mode':'Light mode'} onClick={()=>setLight(!light)}>{light?<Moon/>:<Sun/>}</button>
-      <a href="#dashboard" className="btn launch">Dashboard<ArrowUpRight/></a></div>
-    </div></header>
-    <div className="wrap">
+    {home&&<Website page={page} light={light} toggle={()=>setLight(!light)} art={<Art/>} online={online}
+      apply={v=>{setValues(v);setName('');location.hash='planner'}}>
       <section className="hero">
         <Art/>
         <div className="copy">
@@ -81,7 +76,7 @@ function App(){
           <strong>{result?[rupees(result.balance),rupees(result.bills),rupees(result.reserve),amount][i]:'—'}</strong>
         </a>)}</div>
         <p className="note">{values===example?'Example amounts in INR. Edit them to try your own plan.':result?'Showing your current plan in INR.':'Finish entering amounts in the planner.'}</p>
-      </section></div></>}
+      </section></Website>}
       {!home&&<Workspace rows={rows} setRows={setRows} page={page} values={values} example={values===example} light={light} toggle={()=>setLight(!light)} art={<Art/>}>
       <section className="banner"><Art/><div className="copy"><div className="kicker">GEN B / INR</div><h1>{planner?'Spending planner':'Saved plans'}</h1>
       <p>{planner?'Adjust your amounts to see what’s left.':'Your spending scenarios, stored only in this browser.'}</p></div></section>
@@ -112,8 +107,6 @@ function App(){
           <button aria-label={'Delete '+p.name} className="icon" onClick={()=>{if(confirm('Delete "'+p.name+'" from this device?'))update(plans.filter(x=>x.id!==p.id))}}><Trash2/></button></div></article>
         })}</section>}
       </Workspace>}
-      {home&&<div className="wrap"><footer><span><ShieldCheck/>Amounts stay on this device</span><span>{online==='API online'&&<Check/>}{online} · v0.3.0</span></footer>
-    </div>}
   </main>
 }
 createRoot(document.getElementById('root')!).render(<App/>)

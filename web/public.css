@@ -1,0 +1,77 @@
+.site nav{gap:clamp(20px,2.6vw,44px);left:48%}
+.site .banner{min-height:clamp(260px,23vw,335px);margin:10px 0 35px}
+.site .banner .copy{max-width:57%}
+.site .banner .art{width:46%}
+.site .banner p{max-width:500px}
+.site footer{display:block}
+.site footer .row,.footLinks,.nextLinks{display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px}
+.footLinks{margin-bottom:25px;color:var(--ink)}
+.footLinks a:hover{color:var(--red)}
+.nextLinks{justify-content:space-between;margin-top:30px}
+.peek,.faq,.tour{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+.peek,.faq{border-top:1px solid var(--line);margin-top:65px;padding-top:60px}
+.peek h2,.faq h2{font-size:clamp(28px,3vw,44px);line-height:1.2;letter-spacing:-.055em;margin:15px 0}
+.peek p,.story p,.faq p,.featureGrid p,.tour p,.contact p{line-height:1.75}
+.peek>div:first-child p{max-width:410px;font-size:16px}
+.peek .btn{margin-top:24px}
+.peek h3{font-weight:700}
+.miniChart{display:flex;gap:4%;height:118px;align-items:end;margin-top:16px;background:repeating-linear-gradient(0deg,transparent 0 28px,var(--line) 28px 29px)}
+.miniChart div{display:flex;height:100%;align-items:flex-end;flex:1;justify-content:center}
+.miniChart i{display:block;width:72%;border-radius:7px 7px 0 0;background:linear-gradient(#ff5161,#a6041c);transition:height .25s}
+.faq{align-items:start}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;font-size:16px;font-weight:700;list-style:none;padding:18px 0}
+.faq summary svg{color:var(--red)}
+.faq details[open] svg{transform:rotate(45deg)}
+.faq details p{padding:0 20px 22px 0}
+.featureGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.featureGrid a{display:flex;flex-direction:column;align-items:start}
+.featureGrid a:hover{border-color:var(--red);transform:translateY(-3px)}
+.featureGrid .row{width:100%;color:var(--muted)}
+.featureGrid h2{margin:23px 0 7px}
+.featureGrid p{margin-bottom:25px}
+.featureGrid .edit{margin-top:auto}
+.tour{gap:22px;align-items:stretch}
+.tour .panel{padding:clamp(22px,3vw,38px);display:block;margin:0}
+.track{display:flex;gap:8px;margin-bottom:24px}
+.track span{height:4px;border-radius:6px;flex:1;background:var(--line)}
+.track .on{background:var(--red)}
+.tour h2{margin:16px 0 6px;font-size:clamp(22px,2vw,30px);line-height:1.3}
+.tour .actions{margin-top:22px}
+.tour .summary strong{font-size:clamp(34px,4vw,60px);line-height:1.25;margin:28px 0}
+.tour .row{padding:15px 0;border-bottom:1px solid var(--line);gap:10px}
+.tour .row span{color:var(--muted)}
+.tour [role=alert],.contact .warning{color:var(--red);font-size:14px;margin-top:12px}
+.story article{display:grid;grid-template-columns:7% 37% 1fr;border-top:1px solid var(--line);padding:30px 0;align-items:baseline}
+.story article span{color:var(--red);font-size:13px;font-weight:800}
+.story h2{padding-right:16px;line-height:1.25}
+.contact{display:flex;gap:24px;align-items:start}
+.contact .btn{flex:none;align-self:center}
+.contact h2{margin-bottom:7px}
+@media(max-width:1050px){
+.site nav{gap:16px;font-size:13px;left:45%}
+.featureGrid{grid-template-columns:1fr 1fr}
+.contact{display:grid;grid-template-columns:auto 1fr}
+.contact .btn{grid-column:2;justify-self:start}
+}
+@media(max-width:920px){
+.site .top{height:115px;align-items:start;padding-top:14px}
+.site nav{bottom:0;left:50%;height:47px;width:100%;justify-content:space-between;gap:0}
+.site .brand{width:120px}
+}
+@media(max-width:760px){
+.site .banner{min-height:auto;margin:8px 0 24px}
+.site .banner .art{width:100%;max-height:205px}
+.site .banner .copy{max-width:100%}
+.site .banner h1{font-size:clamp(32px,8vw,45px)}
+.site nav{font-size:clamp(10px,3vw,13px)}
+.site .brand{width:clamp(86px,27vw,125px)}
+.peek,.faq,.tour,.featureGrid,.contact{grid-template-columns:minmax(0,1fr);gap:20px}
+.peek,.faq{margin-top:34px;padding-top:34px}
+.story article{grid-template-columns:32px 1fr;gap:10px 0;padding:24px 0}
+.story p{grid-column:2}
+.contact .btn{grid-column:1}
+.tour .btn{padding:0 12px}
+.footLinks{gap:15px}
+.nextLinks{gap:15px}
+}

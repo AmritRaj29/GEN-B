@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.5 · 24 December 2026
+
+- Added the public site, product tour, interactive demo chart and FAQs.
+- Connected the three-step walkthrough to the existing spending planner.
+- Added local data guidance and a public GitHub Issues support link.
+
 ## 0.3.0 · 24 December 2026
 
 - Connected the dashboard to the spending planner and added responsive navigation, search and balance masking.

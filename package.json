@@ -1,6 +1,6 @@
 {
   "name": "gen-b",
-  "version": "0.3.0",
+  "version": "0.3.5",
   "description": "GEN B bills and spending planner",
   "scripts": {
     "build": "node ./node_modules/typescript/bin/tsc && node ./node_modules/vite/bin/vite.js build",
