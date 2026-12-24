@@ -3,7 +3,7 @@
 | Version | Acceptance check |
 | --- | --- |
 | 0.1 | Build the starter, validate schema and test spending examples |
-| 0.2 | Review landing page, theme tokens, keyboard focus and mobile navigation |
+| 0.2 | Delivered Home, Planner and Saved plans with responsive navigation and reduced motion |
 | 0.3 | Navigate dashboard with clearly labeled example data and empty states |
 | 0.4 | Recreate PostgreSQL using migrations and verify backup restore |
 | 0.5 | Sign up, log in, revoke sessions and reject cross-user reads |

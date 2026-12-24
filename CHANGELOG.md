@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0 · 24 December 2026
+
+- Added Home, Planner and Saved plans with a chrome wordmark, ruby and silver viper illustration, and reduced-motion support.
+- Added local scenario storage and retained the Windows portable startup flow.
+
 ## 0.1.1 · 24 December 2026
 
 - Run local TypeScript and Vite entry points directly to avoid Windows command shim path errors.

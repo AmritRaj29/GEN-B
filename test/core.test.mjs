@@ -16,7 +16,7 @@ test('health endpoint',async t=>{
   t.after(()=>server.close())
   await new Promise(resolve=>server.once('listening',resolve))
   const res=await fetch('http://127.0.0.1:'+server.address().port+'/api/health')
-  assert.deepEqual(await res.json(),{service:'GEN B',version:'0.1.1',status:'ok'})
+  assert.deepEqual(await res.json(),{service:'GEN B',version:'0.2.0',status:'ok'})
 })
 test('Postgres schema',async t=>{
   const db=new PGlite()

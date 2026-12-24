@@ -2,7 +2,7 @@
 
 ## Current implementation
 
-The React entry point in web/main.tsx owns the three inputs and theme. web/money.ts parses INR strings to integer paise before subtraction. Vite bundles the UI with Tailwind into dist. api/start.ts binds Express to loopback. api/app.ts serves dist and GET /api/health. No financial values cross the HTTP boundary.
+The React entry point in web/main.tsx owns the three inputs and theme. web/money.ts parses INR strings to integer paise before subtraction. Vite bundles the UI with Tailwind into dist. api/start.ts binds Express to loopback. api/app.ts serves dist and GET /api/health. Saved scenarios use browser localStorage on explicit save. No financial values cross the HTTP boundary.
 
 ## Planned service boundaries
 

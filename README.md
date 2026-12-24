@@ -17,11 +17,11 @@ A bank balance can include money already set aside for rent, utilities or a savi
 
 Change any amount to see the result immediately. If the balance drops to ₹12,000 in this example, GEN B shows a **₹2,500 shortfall**. Include only unpaid bills and reserves still held in the balance.
 
-## What works in v0.1.1
+## What works in v0.2.0
 
 - **Live calculations** use integer paise to preserve precision and validate inputs before subtraction.
 - **Responsive layouts** support desktop and mobile screens with light and dark themes.
-- **Local calculations** keep entered amounts in browser memory. Refreshing restores the example.
+- **Saved plans** let you save named scenarios, reopen them or delete them in the same browser.
 - **Development checks** cover calculation boundaries, API health and PostgreSQL constraints.
 
 ## Technology and scope
@@ -45,6 +45,6 @@ npm run check
 npm start
 ```
 
-Visit http://127.0.0.1:4173. Edit the three amounts without commas. Reset example restores the sample. The browser keeps amounts in memory and discards them on refresh. The API online indicator checks only the server. No sign-in, bank connection or permanent ledger is active.
+Visit http://127.0.0.1:4173. Edit the three amounts without commas. Reset example restores the sample. Unsaved edits reset on refresh. Saved amounts stay in local storage until deleted or site data is cleared. The API online indicator checks only the server. No sign-in, bank connection or permanent ledger is active.
 
 Run npm run build after source changes. npm test starts a temporary Express listener and an in-memory PostgreSQL engine. The test database is discarded. No external database credentials are needed.
