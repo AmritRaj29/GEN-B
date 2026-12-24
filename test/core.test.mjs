@@ -16,7 +16,7 @@ test('health endpoint',async t=>{
   t.after(()=>server.close())
   await new Promise(resolve=>server.once('listening',resolve))
   const res=await fetch('http://127.0.0.1:'+server.address().port+'/api/health')
-  assert.deepEqual(await res.json(),{service:'GEN B',version:'0.2.0',status:'ok'})
+  assert.deepEqual(await res.json(),{service:'GEN B',version:'0.3.0',status:'ok'})
 })
 test('Postgres schema',async t=>{
   const db=new PGlite()
@@ -28,4 +28,22 @@ test('Postgres schema',async t=>{
   await t.test('valid expense',async()=>assert.equal((await db.query(tx,[100,'a'])).affectedRows,1))
   await t.test('reject another owner’s account',()=>assert.rejects(db.query(tx,[100,'b']),{code:'23503'}))
   await t.test('reject zero amount',()=>assert.rejects(db.query(tx,[0,'a']),{code:'23514'}))
+})
+
+import {day,examples,series,sum} from '../web/activity.ts'
+test('weekly cash flow excludes pending bills and older entries',()=>{
+  const week=series(examples(),7)
+  assert.equal(week.length,7)
+  assert.equal(week.reduce((n,r)=>n+r.expense,0),475000)
+  assert.equal(week.reduce((n,r)=>n+r.income,0),1000000)
+})
+test('monthly buckets reconcile to example ledger',()=>{
+  const month=series(examples(),30)
+  assert.equal(month.length,6)
+  assert.equal(month.reduce((n,r)=>n+r.expense,0),sum(examples(),'Expense'))
+})
+test('window boundaries and empty data',()=>{
+  const rows=[-30,-29,0,1].map(offset=>({...examples()[0],date:day(offset),amount:1}))
+  assert.equal(series(rows,30).reduce((n,r)=>n+r.expense,0),2)
+  assert.equal(series([],7)[0].income,0)
 })

@@ -30,3 +30,11 @@ Use one application with independent modules initially. Add background processin
 - Use India local dates for due dates and UTC instants for reminders. Check split totals in one transaction and allocate leftover paise deterministically.
 - For a disposable empty PostgreSQL database run `psql -v ON_ERROR_STOP=1 -d genb_dev -f db/001.sql` once. Baseline the schema in Prisma in v0.4. Back up before later migrations and test restore on a separate instance.
 - Before public release verify authentication, session revocation, access controls, recovery, monitoring and load targets. Capacity remains unmeasured.
+
+## Dashboard and navigation
+
+Hash routes keep local links reloadable on the Express static server. Home opens #dashboard. The dashboard reads planner values directly. The browser holds demo entries separately from saved plans. Demo changes reset on reload. No transactions are posted to a server.
+
+The 7-day chart shows seven local calendar days including today. The 30-day chart groups the same rolling window into six five-day buckets. Pending bills never enter cash flow. Category limits and expense distribution use 30 days. Dashboard masking is a display control. Opening the planner reveals editable values.
+
+Use Ctrl+K to search pages, or More on mobile. Planned features display a preview label. Unknown routes provide a link back to the dashboard.

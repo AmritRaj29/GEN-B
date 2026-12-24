@@ -17,7 +17,11 @@ A bank balance can include money already set aside for rent, utilities or a savi
 
 Change any amount to see the result immediately. If the balance drops to ₹12,000 in this example, GEN B shows a **₹2,500 shortfall**. Include only unpaid bills and reserves still held in the balance.
 
-## What works in v0.2.0
+## What works in v0.3.0
+ 
+- **Dashboard** links the live spending calculation to the planner. The other figures under Demo activity are independent examples.
+- **Quick add** creates session-only expenses, income and bills. Use Reset demo to restore the examples.
+- **Navigation** includes a collapsible sidebar, mobile bottom bar, Ctrl+K page search, notifications, profile menu and module previews.
 
 - **Live calculations** use integer paise to preserve precision and validate inputs before subtraction.
 - **Responsive layouts** support desktop and mobile screens with light and dark themes.

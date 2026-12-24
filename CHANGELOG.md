@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 · 24 December 2026
+
+- Connected the dashboard to the spending planner and added responsive navigation, search and balance masking.
+- Added an independent demo ledger, upcoming bills, category budgets, expense breakdown and 7/30-day cash flow.
+- Added labeled module previews and recovery for unknown routes.
+
 ## 0.2.0 · 24 December 2026
 
 - Added Home, Planner and Saved plans with a chrome wordmark, ruby and silver viper illustration, and reduced-motion support.

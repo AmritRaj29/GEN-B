@@ -3,14 +3,16 @@ import {createRoot} from 'react-dom/client'
 import {ArrowUpRight,ArrowRight,Bookmark,Wallet,ReceiptText,Landmark,RotateCcw,Sun,Moon,Trash2,Plus,ShieldCheck,ChartPie,Check,ChevronRight} from 'lucide-react'
 import {calculate,rupees} from './money.ts'
 import '@fontsource-variable/manrope'
+import {Workspace,resolve as route} from './dashboard.tsx'
 import './style.css'
+import './dashboard.css'
+import {examples} from './activity.ts'
 
 const example=['25000','9500','5000']
 const labels=['Available balance','Upcoming bills','Savings reserve']
 const icons=[Wallet,ReceiptText,Landmark]
-const routes=['Home','Planner','Saved plans']
+const routes=['Home','Dashboard','Planner','Saved plans']
 const path=(name:string)=>'#'+name.toLowerCase().replace(' ','-')
-const route=()=>routes.find(n=>path(n)===location.hash)??'Home'
 type Plan={id:string,name:string,values:string[]}
 const storageKey='genb.plans.v1'
 function readPlans():Plan[]{
@@ -27,6 +29,7 @@ function Art(){
 }
 function App(){
   const [values,setValues]=useState(example)
+  const [rows,setRows]=useState(examples)
   const [page,setPage]=useState(route)
   const [light,setLight]=useState(false)
   const [plans,setPlans]=useState(readPlans)
@@ -34,7 +37,7 @@ function App(){
   const [message,setMessage]=useState('')
   const [online,setOnline]=useState('Checking API')
   useEffect(()=>{
-    const change=()=>{setPage(route());setMessage('');window.scrollTo(0,0)}
+    const change=()=>{document.title=route()+' · GEN B';setPage(route());setMessage('');window.scrollTo(0,0)}
     window.addEventListener('hashchange',change)
     fetch('/api/health').then(r=>r.json()).then(r=>setOnline(r.status==='ok'?'API online':'API offline')).catch(()=>setOnline('API offline'))
     return ()=>window.removeEventListener('hashchange',change)
@@ -54,14 +57,14 @@ function App(){
     }
   }
   return <main className={light?'light':''}>
-    <header><div className="wrap top">
+    {home&&<><header><div className="wrap top">
       <a href="#home" aria-label="GEN B home" className="brand"><img src="/gen-b.webp" alt="GEN B"/></a>
       <nav>{routes.map(n=><a key={n} aria-current={page===n?'page':undefined} href={path(n)}>{n}</a>)}</nav>
       <div className="actions"><button className="icon" aria-label={light?'Dark mode':'Light mode'} title={light?'Dark mode':'Light mode'} onClick={()=>setLight(!light)}>{light?<Moon/>:<Sun/>}</button>
-      <a href={planner?'#saved-plans':'#planner'} className="btn launch">{planner?'Saved plans':'Open planner'}<ArrowUpRight/></a></div>
+      <a href="#dashboard" className="btn launch">Dashboard<ArrowUpRight/></a></div>
     </div></header>
     <div className="wrap">
-      {home?<><section className="hero">
+      <section className="hero">
         <Art/>
         <div className="copy">
           <div className="kicker">Personal finance</div>
@@ -78,7 +81,8 @@ function App(){
           <strong>{result?[rupees(result.balance),rupees(result.bills),rupees(result.reserve),amount][i]:'—'}</strong>
         </a>)}</div>
         <p className="note">{values===example?'Example amounts in INR. Edit them to try your own plan.':result?'Showing your current plan in INR.':'Finish entering amounts in the planner.'}</p>
-      </section></>:<>
+      </section></div></>}
+      {!home&&<Workspace rows={rows} setRows={setRows} page={page} values={values} example={values===example} light={light} toggle={()=>setLight(!light)} art={<Art/>}>
       <section className="banner"><Art/><div className="copy"><div className="kicker">GEN B / INR</div><h1>{planner?'Spending planner':'Saved plans'}</h1>
       <p>{planner?'Adjust your amounts to see what’s left.':'Your spending scenarios, stored only in this browser.'}</p></div></section>
       {planner?<div className="columns">
@@ -107,9 +111,9 @@ function App(){
           <div className="actions"><a href="#planner" className="btn" onClick={()=>{setValues(p.values);setName(p.name)}}>Open <ArrowUpRight/></a>
           <button aria-label={'Delete '+p.name} className="icon" onClick={()=>{if(confirm('Delete "'+p.name+'" from this device?'))update(plans.filter(x=>x.id!==p.id))}}><Trash2/></button></div></article>
         })}</section>}
-      </>}
-      <footer><span><ShieldCheck/>Amounts stay on this device</span><span>{online==='API online'&&<Check/>}{online} · v0.2.0</span></footer>
-    </div>
+      </Workspace>}
+      {home&&<div className="wrap"><footer><span><ShieldCheck/>Amounts stay on this device</span><span>{online==='API online'&&<Check/>}{online} · v0.3.0</span></footer>
+    </div>}
   </main>
 }
 createRoot(document.getElementById('root')!).render(<App/>)
